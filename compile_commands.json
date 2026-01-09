@@ -1,0 +1,79 @@
+[
+  {
+    "file": "third_party/startup_stm32f446xx.s",
+    "arguments": [
+      "arm-none-eabi-gcc",
+      "-mcpu=cortex-m4",
+      "-mthumb",
+      "-mfpu=fpv4-sp-d16",
+      "-mfloat-abi=hard",
+      "-g3",
+      "-c",
+      "third_party/startup_stm32f446xx.s",
+      "-o",
+      "build/./third_party/startup_stm32f446xx.o"
+    ],
+    "directory": "/Users/pat/src/stmf446r_blink",
+    "output": "build/./third_party/startup_stm32f446xx.o"
+  },
+  {
+    "file": "third_party/cmsis/device/system_stm32f4xx.c",
+    "arguments": [
+      "arm-none-eabi-gcc",
+      "-std=c11",
+      "-mcpu=cortex-m4",
+      "-mthumb",
+      "-mfpu=fpv4-sp-d16",
+      "-mfloat-abi=hard",
+      "-DSTM32F446xx",
+      "-I./third_party/cmsis/core",
+      "-I./third_party/cmsis/device",
+      "-Wall",
+      "-Wextra",
+      "-Wshadow",
+      "-Wundef",
+      "-Wdouble-promotion",
+      "-Wformat=2",
+      "-O0",
+      "-g3",
+      "-ffunction-sections",
+      "-fdata-sections",
+      "-c",
+      "third_party/cmsis/device/system_stm32f4xx.c",
+      "-o",
+      "build/./third_party/cmsis/device/system_stm32f4xx.o"
+    ],
+    "directory": "/Users/pat/src/stmf446r_blink",
+    "output": "build/./third_party/cmsis/device/system_stm32f4xx.o"
+  },
+  {
+    "file": "src/main.c",
+    "arguments": [
+      "arm-none-eabi-gcc",
+      "-std=c11",
+      "-mcpu=cortex-m4",
+      "-mthumb",
+      "-mfpu=fpv4-sp-d16",
+      "-mfloat-abi=hard",
+      "-DSTM32F446xx",
+      "-I./third_party/cmsis/core",
+      "-I./third_party/cmsis/device",
+      "-Wall",
+      "-Wextra",
+      "-Wshadow",
+      "-Wundef",
+      "-Wdouble-promotion",
+      "-Wformat=2",
+      "-O0",
+      "-g3",
+      "-ffunction-sections",
+      "-fdata-sections",
+      "-c",
+      "src/main.c",
+      "-o",
+      "build/src/main.o"
+    ],
+    "directory": "/Users/pat/src/stmf446r_blink",
+    "output": "build/src/main.o"
+  }
+]
