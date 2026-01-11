@@ -23,6 +23,23 @@ Homebrew:
 
 The MCU is using an ARM processor, running no operating system, and using EABI (Embedded Application Binary Interface) hence we need to install `arm-none-eabi-gcc` via the `gcc-arm-embedded` cask to use the GCC Toolchain.
 
+If you're a VSCode user, here's what I've been using to make the Microsoft C/C++ Extension work as expected:
+
+```bash
+bear -- make -j
+```
+
+Then in .vscode/settings.json:
+
+```json
+{
+    "C_Cpp.intelliSenseEngine": "default",
+    "C_Cpp.errorSquiggles": "enabled",
+    "C_Cpp.default.compileCommands": "${workspaceFolder}/compile_commands.json",
+    "C_Cpp.default.intelliSenseMode": "gcc-arm"
+}
+```
+
 ### CMSIS (Common Microcontroller Software Interface Standard)
 
 We need the Cortex M4's CMSIS core headers and we need the STM32 device headers. From [ARM's github repo](https://github.com/ARM-software/CMSIS_6/tree/main/CMSIS/Core/Include) we can grab the core headers we need.
