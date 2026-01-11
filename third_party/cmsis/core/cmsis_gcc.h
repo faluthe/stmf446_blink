@@ -75,7 +75,7 @@
 #pragma GCC diagnostic ignored "-Wattributes"
 __PACKED_STRUCT T_UINT16_WRITE { uint16_t v; };
 #pragma GCC diagnostic pop
-#define __UNALIGNED_UINT16_WRITE(addr, val)                                    \
+#define __UNALIGNED_UINT16_WRITE(addr, val) \
   (void)((((struct T_UINT16_WRITE *)(void *)(addr))->v) = (val))
 #endif
 #ifndef __UNALIGNED_UINT16_READ
@@ -84,7 +84,7 @@ __PACKED_STRUCT T_UINT16_WRITE { uint16_t v; };
 #pragma GCC diagnostic ignored "-Wattributes"
 __PACKED_STRUCT T_UINT16_READ { uint16_t v; };
 #pragma GCC diagnostic pop
-#define __UNALIGNED_UINT16_READ(addr)                                          \
+#define __UNALIGNED_UINT16_READ(addr) \
   (((const struct T_UINT16_READ *)(const void *)(addr))->v)
 #endif
 #ifndef __UNALIGNED_UINT32_WRITE
@@ -93,7 +93,7 @@ __PACKED_STRUCT T_UINT16_READ { uint16_t v; };
 #pragma GCC diagnostic ignored "-Wattributes"
 __PACKED_STRUCT T_UINT32_WRITE { uint32_t v; };
 #pragma GCC diagnostic pop
-#define __UNALIGNED_UINT32_WRITE(addr, val)                                    \
+#define __UNALIGNED_UINT32_WRITE(addr, val) \
   (void)((((struct T_UINT32_WRITE *)(void *)(addr))->v) = (val))
 #endif
 #ifndef __UNALIGNED_UINT32_READ
@@ -102,7 +102,7 @@ __PACKED_STRUCT T_UINT32_WRITE { uint32_t v; };
 #pragma GCC diagnostic ignored "-Wattributes"
 __PACKED_STRUCT T_UINT32_READ { uint32_t v; };
 #pragma GCC diagnostic pop
-#define __UNALIGNED_UINT32_READ(addr)                                          \
+#define __UNALIGNED_UINT32_READ(addr) \
   (((const struct T_UINT32_READ *)(const void *)(addr))->v)
 #endif
 #ifndef __ALIGNED
@@ -175,7 +175,8 @@ __PACKED_STRUCT T_UINT32_READ { uint32_t v; };
   processor, so that all instructions following the ISB are fetched from cache
   or memory, after the instruction has been completed.
  */
-__STATIC_FORCEINLINE void __ISB(void) {
+__STATIC_FORCEINLINE void __ISB(void)
+{
   __ASM volatile("isb 0xF" :: : "memory");
 }
 
@@ -185,7 +186,8 @@ __STATIC_FORCEINLINE void __ISB(void) {
            It completes when all explicit memory accesses before this
   instruction complete.
  */
-__STATIC_FORCEINLINE void __DSB(void) {
+__STATIC_FORCEINLINE void __DSB(void)
+{
   __ASM volatile("dsb 0xF" :: : "memory");
 }
 
@@ -194,7 +196,8 @@ __STATIC_FORCEINLINE void __DSB(void) {
   \details Ensures the apparent order of the explicit memory operations before
            and after the instruction, without ensuring their completion.
  */
-__STATIC_FORCEINLINE void __DMB(void) {
+__STATIC_FORCEINLINE void __DMB(void)
+{
   __ASM volatile("dmb 0xF" :: : "memory");
 }
 
@@ -205,7 +208,8 @@ __STATIC_FORCEINLINE void __DMB(void) {
   \param [in]    value  Value to reverse
   \return               Reversed value
  */
-__STATIC_FORCEINLINE uint32_t __REV(uint32_t value) {
+__STATIC_FORCEINLINE uint32_t __REV(uint32_t value)
+{
   return __builtin_bswap32(value);
 }
 
@@ -216,7 +220,8 @@ __STATIC_FORCEINLINE uint32_t __REV(uint32_t value) {
   \param [in]    value  Value to reverse
   \return               Reversed value
  */
-__STATIC_FORCEINLINE uint32_t __REV16(uint32_t value) {
+__STATIC_FORCEINLINE uint32_t __REV16(uint32_t value)
+{
   uint32_t result;
 
   __ASM("rev16 %0, %1" : __CMSIS_GCC_OUT_REG(result) : __CMSIS_GCC_USE_REG(
@@ -231,7 +236,8 @@ __STATIC_FORCEINLINE uint32_t __REV16(uint32_t value) {
   \param [in]    value  Value to reverse
   \return               Reversed value
  */
-__STATIC_FORCEINLINE int16_t __REVSH(int16_t value) {
+__STATIC_FORCEINLINE int16_t __REVSH(int16_t value)
+{
   return (int16_t)__builtin_bswap16(value);
 }
 
@@ -243,9 +249,11 @@ __STATIC_FORCEINLINE int16_t __REVSH(int16_t value) {
   \param [in]    op2  Number of Bits to rotate
   \return               Rotated value
  */
-__STATIC_FORCEINLINE uint32_t __ROR(uint32_t op1, uint32_t op2) {
+__STATIC_FORCEINLINE uint32_t __ROR(uint32_t op1, uint32_t op2)
+{
   op2 %= 32U;
-  if (op2 == 0U) {
+  if (op2 == 0U)
+  {
     return op1;
   }
   return (op1 >> op2) | (op1 << (32U - op2));
@@ -268,7 +276,8 @@ __STATIC_FORCEINLINE uint32_t __ROR(uint32_t op1, uint32_t op2) {
   \param [in]    value  Value to reverse
   \return               Reversed value
  */
-__STATIC_FORCEINLINE uint32_t __RBIT(uint32_t value) {
+__STATIC_FORCEINLINE uint32_t __RBIT(uint32_t value)
+{
   uint32_t result;
 
 #if (__ARM_ARCH_ISA_THUMB >= 2)
@@ -277,7 +286,8 @@ __STATIC_FORCEINLINE uint32_t __RBIT(uint32_t value) {
   uint32_t s = (4U /*sizeof(v)*/ * 8U) - 1U; /* extra shift needed at end */
 
   result = value; /* r will be reversed bits of v; first get LSB of v */
-  for (value >>= 1U; value != 0U; value >>= 1U) {
+  for (value >>= 1U; value != 0U; value >>= 1U)
+  {
     result <<= 1U;
     result |= value & 1U;
     s--;
@@ -293,7 +303,8 @@ __STATIC_FORCEINLINE uint32_t __RBIT(uint32_t value) {
   \param [in]  value  Value to count the leading zeros
   \return             number of leading zeros in value
  */
-__STATIC_FORCEINLINE uint8_t __CLZ(uint32_t value) {
+__STATIC_FORCEINLINE uint8_t __CLZ(uint32_t value)
+{
   /* Even though __builtin_clz produces a CLZ instruction on ARM, formally
      __builtin_clz(0) is undefined behaviour, so handle this case specially.
      This guarantees ARM-compatible results if happening to compile on a non-ARM
@@ -303,7 +314,8 @@ __STATIC_FORCEINLINE uint8_t __CLZ(uint32_t value) {
      ARM GCC 7.3 and possibly earlier will optimise this test away, leaving a
      single CLZ instruction.
    */
-  if (value == 0U) {
+  if (value == 0U)
+  {
     return 32U;
   }
   return __builtin_clz(value);
@@ -336,13 +348,18 @@ __STATIC_FORCEINLINE uint8_t __CLZ(uint32_t value) {
   \param [in]    sat  Bit position to saturate to (1..32)
   \return             Saturated value
  */
-__STATIC_FORCEINLINE int32_t __SSAT(int32_t val, uint32_t sat) {
-  if ((sat >= 1U) && (sat <= 32U)) {
+__STATIC_FORCEINLINE int32_t __SSAT(int32_t val, uint32_t sat)
+{
+  if ((sat >= 1U) && (sat <= 32U))
+  {
     const int32_t max = (int32_t)((1U << (sat - 1U)) - 1U);
     const int32_t min = -1 - max;
-    if (val > max) {
+    if (val > max)
+    {
       return (max);
-    } else if (val < min) {
+    }
+    else if (val < min)
+    {
       return (min);
     }
   }
@@ -356,12 +373,17 @@ __STATIC_FORCEINLINE int32_t __SSAT(int32_t val, uint32_t sat) {
   \param [in]    sat  Bit position to saturate to (0..31)
   \return             Saturated value
  */
-__STATIC_FORCEINLINE uint32_t __USAT(int32_t val, uint32_t sat) {
-  if (sat <= 31U) {
+__STATIC_FORCEINLINE uint32_t __USAT(int32_t val, uint32_t sat)
+{
+  if (sat <= 31U)
+  {
     const uint32_t max = ((1U << sat) - 1U);
-    if (val > (int32_t)max) {
+    if (val > (int32_t)max)
+    {
       return (max);
-    } else if (val < 0) {
+    }
+    else if (val < 0)
+    {
       return (0U);
     }
   }
@@ -374,7 +396,8 @@ __STATIC_FORCEINLINE uint32_t __USAT(int32_t val, uint32_t sat) {
   \brief   Remove the exclusive lock
   \details Removes the exclusive lock which is created by LDREX.
  */
-__STATIC_FORCEINLINE void __CLREX(void) {
+__STATIC_FORCEINLINE void __CLREX(void)
+{
   __ASM volatile("clrex" :: : "memory");
 }
 
@@ -384,7 +407,8 @@ __STATIC_FORCEINLINE void __CLREX(void) {
   \param [in]    ptr  Pointer to data
   \return             value of type uint8_t at (*ptr)
  */
-__STATIC_FORCEINLINE uint8_t __LDREXB(volatile uint8_t *addr) {
+__STATIC_FORCEINLINE uint8_t __LDREXB(volatile uint8_t *addr)
+{
   uint32_t result;
 
   __ASM volatile("ldrexb %0, %1" : "=r"(result) : "Q"(*addr));
@@ -399,7 +423,8 @@ __STATIC_FORCEINLINE uint8_t __LDREXB(volatile uint8_t *addr) {
   \return          0  Function succeeded
   \return          1  Function failed
  */
-__STATIC_FORCEINLINE uint32_t __STREXB(uint8_t value, volatile uint8_t *addr) {
+__STATIC_FORCEINLINE uint32_t __STREXB(uint8_t value, volatile uint8_t *addr)
+{
   uint32_t result;
 
   __ASM volatile("strexb %0, %2, %1" : "=&r"(result),
@@ -415,7 +440,8 @@ __STATIC_FORCEINLINE uint32_t __STREXB(uint8_t value, volatile uint8_t *addr) {
   \param [in]    ptr  Pointer to data
   \return        value of type uint16_t at (*ptr)
  */
-__STATIC_FORCEINLINE uint16_t __LDREXH(volatile uint16_t *addr) {
+__STATIC_FORCEINLINE uint16_t __LDREXH(volatile uint16_t *addr)
+{
   uint32_t result;
 
   __ASM volatile("ldrexh %0, %1" : "=r"(result) : "Q"(*addr));
@@ -431,7 +457,8 @@ __STATIC_FORCEINLINE uint16_t __LDREXH(volatile uint16_t *addr) {
   \return          1  Function failed
  */
 __STATIC_FORCEINLINE uint32_t __STREXH(uint16_t value,
-                                       volatile uint16_t *addr) {
+                                       volatile uint16_t *addr)
+{
   uint32_t result;
 
   __ASM volatile("strexh %0, %2, %1" : "=&r"(result),
@@ -447,7 +474,8 @@ __STATIC_FORCEINLINE uint32_t __STREXH(uint16_t value,
   \param [in]    ptr  Pointer to data
   \return        value of type uint32_t at (*ptr)
  */
-__STATIC_FORCEINLINE uint32_t __LDREXW(volatile uint32_t *addr) {
+__STATIC_FORCEINLINE uint32_t __LDREXW(volatile uint32_t *addr)
+{
   uint32_t result;
 
   __ASM volatile("ldrex %0, %1" : "=r"(result) : "Q"(*addr));
@@ -463,7 +491,8 @@ __STATIC_FORCEINLINE uint32_t __LDREXW(volatile uint32_t *addr) {
   \return          1  Function failed
  */
 __STATIC_FORCEINLINE uint32_t __STREXW(uint32_t value,
-                                       volatile uint32_t *addr) {
+                                       volatile uint32_t *addr)
+{
   uint32_t result;
 
   __ASM volatile("strex %0, %2, %1" : "=&r"(result), "=Q"(*addr) : "r"(value));
@@ -479,7 +508,8 @@ __STATIC_FORCEINLINE uint32_t __STREXW(uint32_t value,
   \param [in]    value  Value to rotate
   \return               Rotated value
  */
-__STATIC_FORCEINLINE uint32_t __RRX(uint32_t value) {
+__STATIC_FORCEINLINE uint32_t __RRX(uint32_t value)
+{
   uint32_t result;
 
   __ASM volatile("rrx %0, %1" : "=r"(result) : "r"(value));
@@ -492,7 +522,8 @@ __STATIC_FORCEINLINE uint32_t __RRX(uint32_t value) {
   \param [in]    ptr  Pointer to data
   \return             value of type uint8_t at (*ptr)
  */
-__STATIC_FORCEINLINE uint8_t __LDRBT(volatile uint8_t *ptr) {
+__STATIC_FORCEINLINE uint8_t __LDRBT(volatile uint8_t *ptr)
+{
   uint32_t result;
 
   __ASM volatile("ldrbt %0, %1" : "=r"(result) : "Q"(*ptr));
@@ -505,7 +536,8 @@ __STATIC_FORCEINLINE uint8_t __LDRBT(volatile uint8_t *ptr) {
   \param [in]    ptr  Pointer to data
   \return        value of type uint16_t at (*ptr)
  */
-__STATIC_FORCEINLINE uint16_t __LDRHT(volatile uint16_t *ptr) {
+__STATIC_FORCEINLINE uint16_t __LDRHT(volatile uint16_t *ptr)
+{
   uint32_t result;
 
   __ASM volatile("ldrht %0, %1" : "=r"(result) : "Q"(*ptr));
@@ -518,7 +550,8 @@ __STATIC_FORCEINLINE uint16_t __LDRHT(volatile uint16_t *ptr) {
   \param [in]    ptr  Pointer to data
   \return        value of type uint32_t at (*ptr)
  */
-__STATIC_FORCEINLINE uint32_t __LDRT(volatile uint32_t *ptr) {
+__STATIC_FORCEINLINE uint32_t __LDRT(volatile uint32_t *ptr)
+{
   uint32_t result;
 
   __ASM volatile("ldrt %0, %1" : "=r"(result) : "Q"(*ptr));
@@ -531,7 +564,8 @@ __STATIC_FORCEINLINE uint32_t __LDRT(volatile uint32_t *ptr) {
   \param [in]  value  Value to store
   \param [in]    ptr  Pointer to location
  */
-__STATIC_FORCEINLINE void __STRBT(uint8_t value, volatile uint8_t *ptr) {
+__STATIC_FORCEINLINE void __STRBT(uint8_t value, volatile uint8_t *ptr)
+{
   __ASM volatile("strbt %1, %0" : "=Q"(*ptr) : "r"((uint32_t)value));
 }
 
@@ -541,7 +575,8 @@ __STATIC_FORCEINLINE void __STRBT(uint8_t value, volatile uint8_t *ptr) {
   \param [in]  value  Value to store
   \param [in]    ptr  Pointer to location
  */
-__STATIC_FORCEINLINE void __STRHT(uint16_t value, volatile uint16_t *ptr) {
+__STATIC_FORCEINLINE void __STRHT(uint16_t value, volatile uint16_t *ptr)
+{
   __ASM volatile("strht %1, %0" : "=Q"(*ptr) : "r"((uint32_t)value));
 }
 
@@ -551,7 +586,8 @@ __STATIC_FORCEINLINE void __STRHT(uint16_t value, volatile uint16_t *ptr) {
   \param [in]  value  Value to store
   \param [in]    ptr  Pointer to location
  */
-__STATIC_FORCEINLINE void __STRT(uint32_t value, volatile uint32_t *ptr) {
+__STATIC_FORCEINLINE void __STRT(uint32_t value, volatile uint32_t *ptr)
+{
   __ASM volatile("strt %1, %0" : "=Q"(*ptr) : "r"(value));
 }
 #endif /* (__ARM_ARCH_ISA_THUMB >= 2) */
@@ -563,7 +599,8 @@ __STATIC_FORCEINLINE void __STRT(uint32_t value, volatile uint32_t *ptr) {
   \param [in]    ptr  Pointer to data
   \return             value of type uint8_t at (*ptr)
  */
-__STATIC_FORCEINLINE uint8_t __LDAB(volatile uint8_t *ptr) {
+__STATIC_FORCEINLINE uint8_t __LDAB(volatile uint8_t *ptr)
+{
   uint32_t result;
 
   __ASM volatile("ldab %0, %1" : "=r"(result) : "Q"(*ptr) : "memory");
@@ -576,7 +613,8 @@ __STATIC_FORCEINLINE uint8_t __LDAB(volatile uint8_t *ptr) {
   \param [in]    ptr  Pointer to data
   \return        value of type uint16_t at (*ptr)
  */
-__STATIC_FORCEINLINE uint16_t __LDAH(volatile uint16_t *ptr) {
+__STATIC_FORCEINLINE uint16_t __LDAH(volatile uint16_t *ptr)
+{
   uint32_t result;
 
   __ASM volatile("ldah %0, %1" : "=r"(result) : "Q"(*ptr) : "memory");
@@ -589,7 +627,8 @@ __STATIC_FORCEINLINE uint16_t __LDAH(volatile uint16_t *ptr) {
   \param [in]    ptr  Pointer to data
   \return        value of type uint32_t at (*ptr)
  */
-__STATIC_FORCEINLINE uint32_t __LDA(volatile uint32_t *ptr) {
+__STATIC_FORCEINLINE uint32_t __LDA(volatile uint32_t *ptr)
+{
   uint32_t result;
 
   __ASM volatile("lda %0, %1" : "=r"(result) : "Q"(*ptr) : "memory");
@@ -602,7 +641,8 @@ __STATIC_FORCEINLINE uint32_t __LDA(volatile uint32_t *ptr) {
   \param [in]  value  Value to store
   \param [in]    ptr  Pointer to location
  */
-__STATIC_FORCEINLINE void __STLB(uint8_t value, volatile uint8_t *ptr) {
+__STATIC_FORCEINLINE void __STLB(uint8_t value, volatile uint8_t *ptr)
+{
   __ASM volatile("stlb %1, %0" : "=Q"(*ptr) : "r"((uint32_t)value) : "memory");
 }
 
@@ -612,7 +652,8 @@ __STATIC_FORCEINLINE void __STLB(uint8_t value, volatile uint8_t *ptr) {
   \param [in]  value  Value to store
   \param [in]    ptr  Pointer to location
  */
-__STATIC_FORCEINLINE void __STLH(uint16_t value, volatile uint16_t *ptr) {
+__STATIC_FORCEINLINE void __STLH(uint16_t value, volatile uint16_t *ptr)
+{
   __ASM volatile("stlh %1, %0" : "=Q"(*ptr) : "r"((uint32_t)value) : "memory");
 }
 
@@ -622,7 +663,8 @@ __STATIC_FORCEINLINE void __STLH(uint16_t value, volatile uint16_t *ptr) {
   \param [in]  value  Value to store
   \param [in]    ptr  Pointer to location
  */
-__STATIC_FORCEINLINE void __STL(uint32_t value, volatile uint32_t *ptr) {
+__STATIC_FORCEINLINE void __STL(uint32_t value, volatile uint32_t *ptr)
+{
   __ASM volatile("stl %1, %0" : "=Q"(*ptr) : "r"((uint32_t)value) : "memory");
 }
 
@@ -632,7 +674,8 @@ __STATIC_FORCEINLINE void __STL(uint32_t value, volatile uint32_t *ptr) {
   \param [in]    ptr  Pointer to data
   \return             value of type uint8_t at (*ptr)
  */
-__STATIC_FORCEINLINE uint8_t __LDAEXB(volatile uint8_t *ptr) {
+__STATIC_FORCEINLINE uint8_t __LDAEXB(volatile uint8_t *ptr)
+{
   uint32_t result;
 
   __ASM volatile("ldaexb %0, %1" : "=r"(result) : "Q"(*ptr) : "memory");
@@ -645,7 +688,8 @@ __STATIC_FORCEINLINE uint8_t __LDAEXB(volatile uint8_t *ptr) {
   \param [in]    ptr  Pointer to data
   \return        value of type uint16_t at (*ptr)
  */
-__STATIC_FORCEINLINE uint16_t __LDAEXH(volatile uint16_t *ptr) {
+__STATIC_FORCEINLINE uint16_t __LDAEXH(volatile uint16_t *ptr)
+{
   uint32_t result;
 
   __ASM volatile("ldaexh %0, %1" : "=r"(result) : "Q"(*ptr) : "memory");
@@ -658,7 +702,8 @@ __STATIC_FORCEINLINE uint16_t __LDAEXH(volatile uint16_t *ptr) {
   \param [in]    ptr  Pointer to data
   \return        value of type uint32_t at (*ptr)
  */
-__STATIC_FORCEINLINE uint32_t __LDAEX(volatile uint32_t *ptr) {
+__STATIC_FORCEINLINE uint32_t __LDAEX(volatile uint32_t *ptr)
+{
   uint32_t result;
 
   __ASM volatile("ldaex %0, %1" : "=r"(result) : "Q"(*ptr) : "memory");
@@ -673,7 +718,8 @@ __STATIC_FORCEINLINE uint32_t __LDAEX(volatile uint32_t *ptr) {
   \return          0  Function succeeded
   \return          1  Function failed
  */
-__STATIC_FORCEINLINE uint32_t __STLEXB(uint8_t value, volatile uint8_t *ptr) {
+__STATIC_FORCEINLINE uint32_t __STLEXB(uint8_t value, volatile uint8_t *ptr)
+{
   uint32_t result;
 
   __ASM volatile("stlexb %0, %2, %1" : "=&r"(result),
@@ -689,7 +735,8 @@ __STATIC_FORCEINLINE uint32_t __STLEXB(uint8_t value, volatile uint8_t *ptr) {
   \return          0  Function succeeded
   \return          1  Function failed
  */
-__STATIC_FORCEINLINE uint32_t __STLEXH(uint16_t value, volatile uint16_t *ptr) {
+__STATIC_FORCEINLINE uint32_t __STLEXH(uint16_t value, volatile uint16_t *ptr)
+{
   uint32_t result;
 
   __ASM volatile("stlexh %0, %2, %1" : "=&r"(result),
@@ -705,7 +752,8 @@ __STATIC_FORCEINLINE uint32_t __STLEXH(uint16_t value, volatile uint16_t *ptr) {
   \return          0  Function succeeded
   \return          1  Function failed
  */
-__STATIC_FORCEINLINE uint32_t __STLEX(uint32_t value, volatile uint32_t *ptr) {
+__STATIC_FORCEINLINE uint32_t __STLEX(uint32_t value, volatile uint32_t *ptr)
+{
   uint32_t result;
 
   __ASM volatile("stlex %0, %2, %1" : "=&r"(result),
@@ -729,7 +777,8 @@ __STATIC_FORCEINLINE uint32_t __STLEX(uint32_t value, volatile uint32_t *ptr) {
   \details Enables IRQ interrupts by clearing special-purpose register PRIMASK.
            Can only be executed in Privileged modes.
  */
-__STATIC_FORCEINLINE void __enable_irq(void) {
+__STATIC_FORCEINLINE void __enable_irq(void)
+{
   __ASM volatile("cpsie i" : : : "memory");
 }
 
@@ -738,7 +787,8 @@ __STATIC_FORCEINLINE void __enable_irq(void) {
   \details Disables IRQ interrupts by setting special-purpose register PRIMASK.
            Can only be executed in Privileged modes.
  */
-__STATIC_FORCEINLINE void __disable_irq(void) {
+__STATIC_FORCEINLINE void __disable_irq(void)
+{
   __ASM volatile("cpsid i" : : : "memory");
 }
 
@@ -748,7 +798,8 @@ __STATIC_FORCEINLINE void __disable_irq(void) {
 \details Enables FIQ interrupts by clearing special-purpose register FAULTMASK.
            Can only be executed in Privileged modes.
  */
-__STATIC_FORCEINLINE void __enable_fault_irq(void) {
+__STATIC_FORCEINLINE void __enable_fault_irq(void)
+{
   __ASM volatile("cpsie f" : : : "memory");
 }
 
@@ -757,7 +808,8 @@ __STATIC_FORCEINLINE void __enable_fault_irq(void) {
   \details Disables FIQ interrupts by setting special-purpose register
   FAULTMASK. Can only be executed in Privileged modes.
  */
-__STATIC_FORCEINLINE void __disable_fault_irq(void) {
+__STATIC_FORCEINLINE void __disable_fault_irq(void)
+{
   __ASM volatile("cpsid f" : : : "memory");
 }
 #endif
@@ -768,7 +820,8 @@ __STATIC_FORCEINLINE void __disable_fault_irq(void) {
   register.
   \return               Floating Point Status/Control register value
  */
-__STATIC_FORCEINLINE uint32_t __get_FPSCR(void) {
+__STATIC_FORCEINLINE uint32_t __get_FPSCR(void)
+{
 #if (defined(__ARM_FP) && (__ARM_FP >= 1))
 #if __has_builtin(__builtin_arm_get_fpscr)
   return (__builtin_arm_get_fpscr());
@@ -788,7 +841,8 @@ __STATIC_FORCEINLINE uint32_t __get_FPSCR(void) {
   register.
   \param [in]    fpscr  Floating Point Status/Control value to set
  */
-__STATIC_FORCEINLINE void __set_FPSCR(uint32_t fpscr) {
+__STATIC_FORCEINLINE void __set_FPSCR(uint32_t fpscr)
+{
 #if (defined(__ARM_FP) && (__ARM_FP >= 1))
 #if __has_builtin(__builtin_arm_set_fpscr)
   __builtin_arm_set_fpscr(fpscr);
@@ -878,43 +932,52 @@ __STATIC_FORCEINLINE void __set_FPSCR(uint32_t fpscr) {
     __RES;                                                                     \
   })
 
-#define __PKHTB(ARG1, ARG2, ARG3)                                              \
-  __extension__({                                                              \
-    uint32_t __RES, __ARG1 = (ARG1), __ARG2 = (ARG2);                          \
-    if (ARG3 == 0)                                                             \
-      __ASM("pkhtb %0, %1, %2" : "=r"(__RES) : "r"(__ARG1), "r"(__ARG2));      \
-    else                                                                       \
-      __ASM("pkhtb %0, %1, %2, asr %3" : "=r"(__RES) : "r"(__ARG1),            \
-            "r"(__ARG2), "I"(ARG3));                                           \
-    __RES;                                                                     \
+#define __PKHTB(ARG1, ARG2, ARG3)                                         \
+  __extension__({                                                         \
+    uint32_t __RES, __ARG1 = (ARG1), __ARG2 = (ARG2);                     \
+    if (ARG3 == 0)                                                        \
+      __ASM("pkhtb %0, %1, %2" : "=r"(__RES) : "r"(__ARG1), "r"(__ARG2)); \
+    else                                                                  \
+      __ASM("pkhtb %0, %1, %2, asr %3" : "=r"(__RES) : "r"(__ARG1),       \
+            "r"(__ARG2), "I"(ARG3));                                      \
+    __RES;                                                                \
   })
 
-__STATIC_FORCEINLINE uint32_t __SXTB16_RORn(uint32_t op1, uint32_t rotate) {
+__STATIC_FORCEINLINE uint32_t __SXTB16_RORn(uint32_t op1, uint32_t rotate)
+{
   uint32_t result;
   if (__builtin_constant_p(rotate) &&
-      ((rotate == 8U) || (rotate == 16U) || (rotate == 24U))) {
+      ((rotate == 8U) || (rotate == 16U) || (rotate == 24U)))
+  {
     __ASM volatile("sxtb16 %0, %1, ROR %2" : "=r"(result) : "r"(op1),
                    "i"(rotate));
-  } else {
+  }
+  else
+  {
     result = __SXTB16(__ROR(op1, rotate));
   }
   return result;
 }
 
 __STATIC_FORCEINLINE uint32_t __SXTAB16_RORn(uint32_t op1, uint32_t op2,
-                                             uint32_t rotate) {
+                                             uint32_t rotate)
+{
   uint32_t result;
   if (__builtin_constant_p(rotate) &&
-      ((rotate == 8U) || (rotate == 16U) || (rotate == 24U))) {
+      ((rotate == 8U) || (rotate == 16U) || (rotate == 24U)))
+  {
     __ASM volatile("sxtab16 %0, %1, %2, ROR %3" : "=r"(result) : "r"(op1),
                    "r"(op2), "i"(rotate));
-  } else {
+  }
+  else
+  {
     result = __SXTAB16(op1, __ROR(op2, rotate));
   }
   return result;
 }
 
-__STATIC_FORCEINLINE int32_t __SMMLA(int32_t op1, int32_t op2, int32_t op3) {
+__STATIC_FORCEINLINE int32_t __SMMLA(int32_t op1, int32_t op2, int32_t op3)
+{
   int32_t result;
 
   __ASM volatile("smmla %0, %1, %2, %3" : "=r"(result) : "r"(op1), "r"(op2),
